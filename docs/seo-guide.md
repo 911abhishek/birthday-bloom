@@ -104,11 +104,10 @@ Crawl-delay: 1 second
 
 ### Dynamic Meta Tag Implementation
 The site uses dynamic meta tags that update based on the recipient's name:
-- **Title**: "Special Birthday Surprise for [Name]"
-- **Description**: "A cinematic animated birthday experience created by Nishant Sarkar."
+- **Title**: "Happy Birthday Babyyyyyyyy"
+- **Description**: "I love you soo soo much ishu"
 - **Open Graph Title**: Dynamically set to include `VITE_BIRTHDAY_NAME`.
 - **OG Image**: High-fidelity image located in `public/`.
-- **Site Name**: **Birthday Bloom by Nishant Sarkar**.
 
 These tags are injected at runtime by the SEO utility in `src/config/seo.ts`, ensuring every shared link has personalized, click-optimized previews.
 

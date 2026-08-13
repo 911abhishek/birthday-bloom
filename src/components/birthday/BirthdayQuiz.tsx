@@ -21,48 +21,53 @@ export const BirthdayQuiz = () => {
     const questions: Question[] = useMemo(() => {
         const { name, interests, relationship, gender } = config;
         const base: Question[] = [
-            {
-                q: `Who is the most legendary person born on this day?`,
-                options: ["Albert Einstein", "A Celebrity", name, "A Penguin"],
-                correct: 2,
-                reason: `Duh! It's obviously ${name}! Nobody else comes close.`
-            },
-            {
-                q: `What is ${name}'s current mood today?`,
-                options: ["Sleepy", "Hungry", "Super OP & Legendary", "Bored"],
-                correct: 2,
-                reason: "It's their birthday! They are in God Mode today."
-            }
+          {
+            q: `Aaj kiska birthday Hai?`,
+            options: ["Abhishek", "Mishu Didi", "Isha", "A Penguin"],
+            correct: 2,
+            reason: `Waah aapko yaad hai....`,
+          },
+          {
+            q: `What is Isha's current mood today?`,
+            options: ["Sleepy", "Happy", "To Kiss abhishek", "Bored"],
+            correct: 3,
+            reason: "aacha ji....Good",
+          },
         ];
-        if (interests?.includes('car')) {
-            base.push({
-                q: `If ${name} could have any car today, what would it be?`,
-                options: ["A Cycle", "A Supercar", "A Bus", "A Scooter"],
-                correct: 1,
-                reason: "Because legends drive fast!"
-            });
+        if (interests?.includes("car")) {
+          base.push({
+            q: `If ${name} could have any car today, what would it be?`,
+            options: ["A Cycle", "A Supercar", "A Bus", "A Scooter"],
+            correct: 1,
+            reason: "Because legends drive fast!",
+          });
         }
-        if (relationship === 'partner') {
-            base.push({
-                q: `Who loves ${name} the most in the entire universe?`,
-                options: ["The Cat", "Their Neighbor", "The Person Who Sent This Website", "A Martian"],
-                correct: 2,
-                reason: "The person who sent this loves them more than stars in the sky."
-            });
+        if (relationship === "partner") {
+          base.push({
+            q: `Who loves Isha the most in the entire universe?`,
+            options: ["Mom", "Mishu", "Abhishek", "Jiju"],
+            correct: 3,
+            reason: "idhr udhr kya soch ri thi hm hi hain..😉",
+          });
         }
-        if (interests?.includes('coding')) {
-            base.push({
-                q: `What is ${name}'s biggest fear?`,
-                options: ["Spiders", "Heights", "A bug in production at 4 PM on a Friday", "Running out of coffee"],
-                correct: 2,
-                reason: "Real coders know... bugs are the ultimate nightmare!"
-            });
+        if (interests?.includes("coding")) {
+          base.push({
+            q: `What is ${name}'s biggest fear?`,
+            options: [
+              "Spiders",
+              "Heights",
+              "A bug in production at 4 PM on a Friday",
+              "Running out of coffee",
+            ],
+            correct: 2,
+            reason: "Real coders know... bugs are the ultimate nightmare!",
+          });
         }
         base.push({
-            q: `If ${name} was a superhero, what would their name be?`,
-            options: ["Captain Sleep-A-Lot", "The Procrastinator", "Super Legendary Birthday Person", "Iron Coffee-Man"],
-            correct: 2,
-            reason: "Today, you're the hero we all need!"
+          q: `Who loves Isha the most in the entire universe?`,
+          options: ["Mom", "Mishu", "Abhishek", "Jiju"],
+          correct: 3,
+          reason: "idhr udhr kya soch ri thi hm hi hain..😉",
         });
         return base;
     }, [config]);

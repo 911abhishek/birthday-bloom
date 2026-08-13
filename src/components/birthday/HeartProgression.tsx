@@ -152,81 +152,164 @@ const FourCornerMerge = ({ onDone }: {
     const isMerged = phase === "merged" || phase === "pop" || phase === "text";
     const isPopped = phase === "pop" || phase === "text";
     const showText = phase === "text";
-    return (<div ref={containerRef} className="relative flex flex-col items-center justify-center w-full h-full overflow-visible" style={{ minHeight: "300px" }}>
-      
-      {isMerging && (<div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center pointer-events-none">
-          <div className="w-[150%] h-1 bg-[hsl(330,85%,60%)] blur-[80px] opacity-40 animate-pulse"/>
-          <div className="absolute w-[200px] h-[200px] rounded-full bg-[hsl(330,85%,60%)] blur-[100px] opacity-20 animate-heart-glow-expand"/>
-        </div>)}
+    return (
+      <div
+        ref={containerRef}
+        className="relative flex flex-col items-center justify-center w-full h-full overflow-visible"
+        style={{ minHeight: "300px" }}
+      >
+        {isMerging && (
+          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center pointer-events-none">
+            <div className="w-[150%] h-1 bg-[hsl(330,85%,60%)] blur-[80px] opacity-40 animate-pulse" />
+            <div className="absolute w-[200px] h-[200px] rounded-full bg-[hsl(330,85%,60%)] blur-[100px] opacity-20 animate-heart-glow-expand" />
+          </div>
+        )}
 
-      
-      <TrailCanvas particles={particles}/>
+        <TrailCanvas particles={particles} />
 
-      
-      {isMerged && (<div className="absolute w-64 h-64 md:w-80 md:h-80 rounded-full opacity-40 animate-pulse" style={{ background: "radial-gradient(circle, hsl(330,85%,60%), hsl(330,85%,40%), transparent)" }}/>)}
+        {isMerged && (
+          <div
+            className="absolute w-64 h-64 md:w-80 md:h-80 rounded-full opacity-40 animate-pulse"
+            style={{
+              background:
+                "radial-gradient(circle, hsl(330,85%,60%), hsl(330,85%,40%), transparent)",
+            }}
+          />
+        )}
 
-      
-      {!isMerged && corners.map((c, idx) => (<div key={c.id} ref={el => { heartRefs.current[idx] = el; }} className="absolute" style={{
+        {!isMerged &&
+          corners.map((c, idx) => (
+            <div
+              key={c.id}
+              ref={(el) => {
+                heartRefs.current[idx] = el;
+              }}
+              className="absolute"
+              style={{
                 transform: isMerging
-                    ? "translate(0, 0) rotate(0deg) scale(1.2)"
-                    : `translate(${c.start.x}, ${c.start.y}) rotate(${c.start.rotate}deg) scale(0.5)`,
+                  ? "translate(0, 0) rotate(0deg) scale(1.2)"
+                  : `translate(${c.start.x}, ${c.start.y}) rotate(${c.start.rotate}deg) scale(0.5)`,
                 transition: "all 2.2s cubic-bezier(0.19, 1, 0.22, 1)",
                 zIndex: 10,
-            }}>
-          
-          {[0.1, 0.2, 0.3, 0.4].map((delay, i) => (<svg key={i} viewBox="0 0 20 18" className="absolute inset-0 w-12 h-12 md:w-16 md:h-16" style={{
+              }}
+            >
+              {[0.1, 0.2, 0.3, 0.4].map((delay, i) => (
+                <svg
+                  key={i}
+                  viewBox="0 0 20 18"
+                  className="absolute inset-0 w-12 h-12 md:w-16 md:h-16"
+                  style={{
                     opacity: isMerging ? 0.5 - i * 0.1 : 0,
                     filter: `blur(${3 + i * 3}px) drop-shadow(0 0 15px ${c.color})`,
                     transition: `all 2s cubic-bezier(0.19, 1, 0.22, 1) ${delay}s`,
-                    transform: isMerging ? `scale(${1.2 - i * 0.15})` : `scale(0.5)`,
-                }}>
-              <path d={HeartPath} fill={c.color}/>
-            </svg>))}
-          
-          <svg viewBox="0 0 20 18" className="relative w-12 h-12 md:w-16 md:h-16" style={{
-                filter: `drop-shadow(0 0 20px ${c.color}) drop-shadow(0 0 40px ${c.color}80)`,
-            }}>
-            <path d={HeartPath} fill={c.color}/>
-          </svg>
-        </div>))}
+                    transform: isMerging
+                      ? `scale(${1.2 - i * 0.15})`
+                      : `scale(0.5)`,
+                  }}
+                >
+                  <path d={HeartPath} fill={c.color} />
+                </svg>
+              ))}
 
-      
-      {isMerged && (<div className={`relative z-20 transition-all duration-800 ${isPopped ? "scale-0 opacity-0" : "scale-100 opacity-100"}`} style={{ transition: isPopped ? "all 0.6s cubic-bezier(0.6, -0.28, 0.735, 0.045)" : "all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1)", transform: isPopped ? "scale(2.5)" : undefined }}>
-          <div className="animate-heart-merge-appear">
-            <svg viewBox="0 0 200 140" className="w-32 h-28 md:w-48 md:h-40" style={{ filter: "drop-shadow(0 0 40px hsl(330,85%,60%)) drop-shadow(0 0 80px hsl(330,85%,50%))" }}>
-              <defs>
-                <linearGradient id="mergedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="hsl(330, 85%, 70%)"/>
-                  <stop offset="50%" stopColor="hsl(350, 80%, 65%)"/>
-                  <stop offset="100%" stopColor="hsl(330, 85%, 60%)"/>
-                </linearGradient>
-                <filter id="glow">
-                  <feGaussianBlur stdDeviation="3" result="blur"/>
-                  <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-                </filter>
-              </defs>
-              <path d={FullHeartPath} fill="url(#mergedGrad)" filter="url(#glow)"/>
-            </svg>
+              <svg
+                viewBox="0 0 20 18"
+                className="relative w-12 h-12 md:w-16 md:h-16"
+                style={{
+                  filter: `drop-shadow(0 0 20px ${c.color}) drop-shadow(0 0 40px ${c.color}80)`,
+                }}
+              >
+                <path d={HeartPath} fill={c.color} />
+              </svg>
+            </div>
+          ))}
+
+        {isMerged && (
+          <div
+            className={`relative z-20 transition-all duration-800 ${isPopped ? "scale-0 opacity-0" : "scale-100 opacity-100"}`}
+            style={{
+              transition: isPopped
+                ? "all 0.6s cubic-bezier(0.6, -0.28, 0.735, 0.045)"
+                : "all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1)",
+              transform: isPopped ? "scale(2.5)" : undefined,
+            }}
+          >
+            <div className="animate-heart-merge-appear">
+              <svg
+                viewBox="0 0 200 140"
+                className="w-32 h-28 md:w-48 md:h-40"
+                style={{
+                  filter:
+                    "drop-shadow(0 0 40px hsl(330,85%,60%)) drop-shadow(0 0 80px hsl(330,85%,50%))",
+                }}
+              >
+                <defs>
+                  <linearGradient
+                    id="mergedGrad"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stopColor="hsl(330, 85%, 70%)" />
+                    <stop offset="50%" stopColor="hsl(350, 80%, 65%)" />
+                    <stop offset="100%" stopColor="hsl(330, 85%, 60%)" />
+                  </linearGradient>
+                  <filter id="glow">
+                    <feGaussianBlur stdDeviation="3" result="blur" />
+                    <feComposite
+                      in="SourceGraphic"
+                      in2="blur"
+                      operator="over"
+                    />
+                  </filter>
+                </defs>
+                <path
+                  d={FullHeartPath}
+                  fill="url(#mergedGrad)"
+                  filter="url(#glow)"
+                />
+              </svg>
+            </div>
           </div>
-        </div>)}
+        )}
 
-      
-      {isPopped && Array.from({ length: 16 }, (_, i) => (<div key={i} className="absolute z-30 pointer-events-none" style={{ animation: `heart-burst-particle 1.2s ease-out ${i * 0.04}s forwards` }}>
-          <svg viewBox="0 0 20 18" style={{
-                width: 10 + Math.random() * 14, height: 10 + Math.random() * 14,
-                transform: `rotate(${(360 / 16) * i}deg) translateY(-${50 + Math.random() * 40}px)`
-            }}>
-            <path d={HeartPath} fill={`hsl(${330 + i * 3}, 85%, ${55 + i * 2}%)`}/>
-          </svg>
-        </div>))}
+        {isPopped &&
+          Array.from({ length: 16 }, (_, i) => (
+            <div
+              key={i}
+              className="absolute z-30 pointer-events-none"
+              style={{
+                animation: `heart-burst-particle 1.2s ease-out ${i * 0.04}s forwards`,
+              }}
+            >
+              <svg
+                viewBox="0 0 20 18"
+                style={{
+                  width: 10 + Math.random() * 14,
+                  height: 10 + Math.random() * 14,
+                  transform: `rotate(${(360 / 16) * i}deg) translateY(-${50 + Math.random() * 40}px)`,
+                }}
+              >
+                <path
+                  d={HeartPath}
+                  fill={`hsl(${330 + i * 3}, 85%, ${55 + i * 2}%)`}
+                />
+              </svg>
+            </div>
+          ))}
 
-      
-      {showText && (<div className="z-40 mt-2 animate-love-text-reveal text-center px-4">
-          <span className="font-display text-xl sm:text-2xl md:text-5xl font-black bg-gradient-to-r from-[hsl(330,85%,65%)] via-[hsl(350,90%,70%)] to-[hsl(330,85%,60%)] bg-clip-text text-transparent animate-glow-pulse whitespace-nowrap leading-normal">
-            {`Love You Dear ${name || 'One'}`}
-          </span>
-        </div>)}
-    </div>);
+        {showText && (
+          <div
+            className="z-40 mt-2 animate-love-text-reveal text-center px-4"
+            style={{ animationIterationCount: "infinite" }}
+          >
+            <span className="font-display text-xl sm:text-2xl md:text-5xl font-black bg-gradient-to-r from-[hsl(330,85%,65%)] via-[hsl(350,90%,70%)] to-[hsl(330,85%,60%)] bg-clip-text text-transparent animate-glow-pulse whitespace-nowrap leading-normal">
+              {`I love you Isha ❤️`}
+            </span>
+          </div>
+        )}
+      </div>
+    );
 };
 export const HeartProgression = ({ stage, onRevealComplete }: HeartProgressionProps) => {
     if (stage === 4) {
