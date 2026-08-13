@@ -463,7 +463,7 @@ export const CinematicIntro = ({ onComplete }: CinematicIntroProps) => {
                   className="text-center px-4"
                 >
                   <p className="text-xl md:text-4xl text-muted-foreground mb-4 font-display italic">
-                    This is for you...
+                    Waiting for this day...
                   </p>
                   <h2
                     className="font-display text-5xl sm:text-7xl md:text-9xl lg:text-[12rem] font-black animate-glow-pulse break-words leading-tight"
